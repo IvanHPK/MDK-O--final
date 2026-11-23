@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+</head>
+<body>
+<h1>Электронная библиотека</h1>
+<h2>Вход в систему</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <p>Логин: {{form.username}}</p>
+    <p>Пароль: {{form.password}}</p>
+
+    {% if form.errors %}
+        <p>Неверный логин или пароль</p>
+    {% endif %}
+
+    <button type="submit">Войти</button>
+</form>
+</body>
+</html>

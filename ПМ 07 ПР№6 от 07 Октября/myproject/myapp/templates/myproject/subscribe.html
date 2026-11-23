@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Подписки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<h1>Подписки</h1>
+<form method="GET">
+    <input type="text" name="search" value="{{search}}" placeholder="Поиск пользователя">
+    <select name="filter">
+        <option value="">Все пользователи</option>
+        {% for userr in userrs %}
+           <option value="{{userr.id}}" {% if filter == userr.id %}selected{% endif %}>{{userr.name}}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Применить</button>
+    {% if search or filter %}
+        <a href="{% url 'subscribe' %}">Сброс</a>
+    {% endif %}
+</form>
+<a href="{% url 'add_subscribe' %}">Добавить запись</a>
+<a href="{% url 'home' %}">На главную</a>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Пользователь</th>
+        <th>Статус подписки</th>
+        <th>Дата начала</th>
+        <th>Дата окончания</th>
+        <th>Сумма оплаты</th>
+        <th>Дата оплаты</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for subscribe in subscribes %}
+    <tr>
+        <td>{{subscribe.id}}</td>
+        <td>{{subscribe.userr.name}}</td>
+        <td>{{subscribe.status.name}}</td>
+        <td>{{subscribe.data_nachala_deistvia_subscribe}}</td>
+        <td>{{subscribe.data_okonchania_deistvia_subscribe}}</td>
+        <td>{{subscribe.summa_oplata}}</td>
+        <td>{{subscribe.data_oplata}}</td>
+        <td>
+            <a href="{% url 'edit_subscribe' subscribe.id %}">Редактировать</a>
+            <a href="{% url 'delete_subscribe' subscribe.id %}">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Обсуждения</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<h1>Обсуждения</h1>
+<form method="GET">
+    <input type="text" name="search" value="{{search}}" placeholder="Поиск обсуждения">
+    <select name="filter">
+        <option value="">Все клубы</option>
+        {% for club in book_clubs %}
+            <option value="{{club.id}}" {% if filter == club.id %}selected{% endif %}>{{club.name_club}}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Применить</button>
+    {% if search or filter %}
+        <a href="{% url 'obsuzdenie' %}">Сброс</a>
+    {% endif %}
+</form>
+<a href="{% url 'add_obsuzdenie' %}">Добавить запись</a>
+<a href="{% url 'home' %}">На главную</a>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Книга</th>
+        <th>Книжный клуб</th>
+        <th>Тема обсуждения</th>
+        <th>Дата создания</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for obsuzdenie in obsuzdenies %}
+    <tr>
+        <td>{{obsuzdenie.id}}</td>
+        <td>{{obsuzdenie.book.name}}</td>
+        <td>{{obsuzdenie.book_club.name_club}}</td>
+        <td>{{obsuzdenie.them_obsuzdenia}}</td>
+        <td>{{obsuzdenie.data_create}}</td>
+        <td>
+            <a href="{% url 'edit_obsuzdenie' obsuzdenie.id %}">Редактировать</a>
+            <a href="{% url 'delete_obsuzdenie' obsuzdenie.id %}">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

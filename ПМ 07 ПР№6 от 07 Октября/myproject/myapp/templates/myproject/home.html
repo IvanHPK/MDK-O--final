@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Электронная библиотека</title>
+</head>
+<body>
+<h1>Электронная библиотека</h1>
+
+<p>Пользователь: {{user.username}}</p>
+
+{% if user.is_superuser %}
+    <p>Роль: Администратор</p>
+{% else %}
+    <p>Роль: Библиотекарь</p>
+{% endif %}
+
+
+<form method="get">
+    <p>
+        <button type="submit" formaction="{% url 'book' %}">Книги</button>
+        <button type="submit" formaction="{% url 'author' %}">Авторы</button>
+        <button type="submit" formaction="{% url 'books_authors' %}">Книги и авторы</button>
+        <button type="submit" formaction="{% url 'country' %}">Страны</button>
+    </p>
+
+    <p>
+        <button type="submit" formaction="{% url 'zhanr' %}">Жанры</button>
+        <button type="submit" formaction="{% url 'type_book' %}">Типы книг</button>
+        <button type="submit" formaction="{% url 'userr' %}">Пользователи</button>
+        <button type="submit" formaction="{% url 'polka' %}">Книжные полки</button>
+    </p>
+
+    <p>
+        <button type="submit" formaction="{% url 'status_chtenia' %}">Статусы чтения</button>
+        <button type="submit" formaction="{% url 'recenzia' %}">Рецензии</button>
+        <button type="submit" formaction="{% url 'subscribe' %}">Подписки</button>
+        <button type="submit" formaction="{% url 'status_subscribe' %}">Статусы подписки</button>
+    </p>
+
+    <p>
+        <button type="submit" formaction="{% url 'book_club' %}">Книжные клубы</button>
+        <button type="submit" formaction="{% url 'uchastnik_club' %}">Участники клубов</button>
+        <button type="submit" formaction="{% url 'obsuzdenie' %}">Обсуждения</button>
+        <button type="submit" formaction="{% url 'messages' %}">Сообщения обсуждений</button>
+    </p>
+</form>
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Выйти из системы</button>
+</form>
+
+</body>
+</html>
