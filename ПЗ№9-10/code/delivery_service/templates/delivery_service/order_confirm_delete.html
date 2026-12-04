@@ -1,0 +1,13 @@
+{% extends "delivery_service/base.html" %}
+
+{% block title %}Удаление заказа{% endblock %}
+
+{% block content %}
+<h1>Удаление заказа №{{ order.pk }}</h1>
+<p>Подтвердите удаление заказа.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a class="btn btn-secondary" href="{% url 'delivery_service:order_detail' order.pk %}">Отмена</a>
+</form>
+{% endblock %}

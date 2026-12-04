@@ -1,0 +1,28 @@
+{% extends "delivery_service/base.html" %}
+
+{% block title %}{% if object %}Редактирование заказа{% else %}Создание заказа{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card mx-auto" style="max-width: 760px;">
+    <div class="card-body">
+        <h1 class="h3 mb-4">
+            {% if object %}Редактирование заказа №{{ object.pk }}{% else %}Создание заказа{% endif %}
+        </h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="row">
+                {% for field in form %}
+                    <div class="col-md-6 mb-3">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+            </div>
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+            <a class="btn btn-secondary" href="{% url 'delivery_service:order_list' %}">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
